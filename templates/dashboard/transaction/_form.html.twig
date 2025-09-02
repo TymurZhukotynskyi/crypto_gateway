@@ -1,0 +1,45 @@
+{% macro styled_row(field) %}
+    {{ form_row(field, {
+        attr: {
+            class: 'w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-pink-400 text-sm'
+        }
+    }) }}
+{% endmacro %}
+
+{% import _self as forms %}
+
+{{ form_start(form, { attr: { class: 'space-y-10' } }) }}
+
+<!-- Дата завершення -->
+<div class="bg-pink-50 p-6 rounded-xl border border-pink-200 shadow-sm">
+    <h2 class="text-lg font-semibold text-pink-800 mb-4">🧾 Дата завершення</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {{ forms.styled_row(form.expiredAt) }}
+    </div>
+</div>
+
+<!-- Статуси -->
+<div class="bg-pink-100 p-6 rounded-xl border border-pink-200">
+    <h2 class="text-lg font-semibold text-pink-900 mb-4">📊 Статуси</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {{ forms.styled_row(form.mainStatus) }}
+        {{ forms.styled_row(form.manualStatus) }}
+        {{ forms.styled_row(form.automaticStatus) }}
+        {{ forms.styled_row(form.confirmation) }}
+    </div>
+</div>
+
+<!-- Опції -->
+<div class="bg-gray-100 p-6 rounded-xl border border-gray-300">
+    <h2 class="text-lg font-semibold text-gray-800 mb-4">⚙️ Опції</h2>
+    <div class="flex items-center space-x-3">
+        {{ form_row(form.isAutomatic, {
+            row_attr: { class: 'flex items-center space-x-2' },
+            attr: { class: 'h-5 w-5 text-pink-500 focus:ring-pink-400' }
+        }) }}
+    </div>
+</div>
+
+<button type="submit" class="mt-6 bg-pink-500 text-white px-4 py-2 rounded-lg shadow hover:bg-pink-600">💾 Зберегти</button>
+
+{{ form_end(form) }}
